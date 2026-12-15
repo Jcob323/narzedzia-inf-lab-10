@@ -44,6 +44,8 @@ Highlights
 
 Authors
 ------
-Łukasz Kułacz - initial implementation, testing, documentation
+Łukasz Kułacz - initial implementation, testing, documentation.
+
+Jakub Boboń - additional components, testing, improving, documentation.
 
 """
