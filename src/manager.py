@@ -68,6 +68,12 @@ class Manager:
         ------
             ValueError: If ``apartment_key`` does not exist in ``apartments``.
 
+        Example:
+        -------
+            >>> manager = Manager(parameters=Parameters())
+            >>> manager.load_additional_data()
+            >>> manager.generate_apartment_events_report("APT-1", only_unsolved=True)
+
         """
         if apartment_key not in self.apartments:
             raise ValueError("Apartment key does not exist")
@@ -81,9 +87,15 @@ class Manager:
     def check_tenants_apartment_keys(self) -> bool:
         """Check if all tenants have valid apartment keys that exist in the apartments data.
 
-        Returns
+        Returns:
         -------
             bool: ``True`` if all tenants have valid apartment keys, ``False`` otherwise.
+
+        Example:
+        -------
+            >>> manager = Manager(parameters=Parameters())
+            >>> manager.check_tenants_apartment_keys()
+            True
 
         """
         for tenant in self.tenants.values():
@@ -102,6 +114,11 @@ class Manager:
         -------
             Apartment | None: Matching :class:`src.models.Apartment` instance,
                 or ``None`` if not found.
+
+        Example:
+        -------
+            >>> manager = Manager(parameters=Parameters())
+            >>> manager.get_apartment("APT-1")
 
         """
         return self.apartments.get(apartment_key, None)
@@ -125,6 +142,11 @@ class Manager:
         Raises:
         ------
             ValueError: If ``month`` is provided and outside the 1–12 range.
+
+        Example:
+        -------
+            >>> manager = Manager(parameters=Parameters())
+            >>> manager.get_apartment_costs("APT-1", year=2023, month=5)
 
         """
         if month is not None and (month < 1 or month > 12):
